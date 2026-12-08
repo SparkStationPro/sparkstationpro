@@ -29,27 +29,35 @@
   <button id="share" class="btn share hidden">Share to Instagram</button>
   <a id="save" class="btn save" download="SparkStation.jpg">Save photo</a>
   <p id="tip" class="hidden">Tap <b>Share to Instagram</b>, then choose <b>Instagram</b>.</p>
+  <p id="pc" class="hidden">To post on Instagram, open this on your phone.</p>
   <p id="err" class="hidden">This photo link is not valid.</p>
 </main>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var c = q.get('c') || '', p = q.get('p') || '';
+  var c = q.get('c') || '', p = q.get('p') || '', o = q.get('o') || '';
+  var okPath = function (x) { return /^[a-z0-9_\/.-]{1,200}$/i.test(x) && x.indexOf('..') < 0; };
+  if (o && !okPath(o)) o = '';
   // only photos from the booth's Cloudinary storage
-  if (!/^[a-z0-9_-]{1,64}$/i.test(c) || !/^[a-z0-9_\/.-]{1,200}$/i.test(p) || p.indexOf('..') >= 0) {
+  if (!/^[a-z0-9_-]{1,64}$/i.test(c) || !okPath(p)) {
     document.getElementById('err').classList.remove('hidden');
     document.getElementById('photo').classList.add('hidden');
     document.getElementById('save').classList.add('hidden');
     return;
   }
   var url = 'https://res.cloudinary.com/' + c + '/image/upload/' + p;
-  var dl = 'https://res.cloudinary.com/' + c + '/image/upload/fl_attachment:SparkStation/' + p;
+  // Save gives the untouched print when the link has it (o), else the Instagram-size photo
+  var dl = 'https://res.cloudinary.com/' + c + '/image/upload/fl_attachment:SparkStation/' + (o || p);
+  // Instagram only takes photos from its phone app, so the button is for phones only
+  var ua = navigator.userAgent;
+  var phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!phone) document.getElementById('pc').classList.remove('hidden');
   document.getElementById('photo').src = url;
   document.getElementById('save').href = dl;
 
   // load the photo first, so the share opens straight away when tapped
   var file = null;
-  if (navigator.canShare) {
+  if (phone && navigator.canShare) {
     fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
       var f = new File([b], 'SparkStation.jpg', { type: 'image/jpeg' });
       if (navigator.canShare({ files: [f] })) {
