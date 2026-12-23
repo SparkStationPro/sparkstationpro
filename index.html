@@ -354,7 +354,34 @@ footer .fcopy{font-size:15px;color:#fff}
 .wcard figcaption{box-sizing:border-box;height:25%;padding:13.5% 0 0!important;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1!important;letter-spacing:0!important;background:linear-gradient(transparent 0,rgba(0,0,0,.9) 36%,rgba(0,0,0,.9) 100%)!important}
 </style>
 <script id="fitcap">addEventListener('load',function(){var L=[].slice.call(document.querySelectorAll('.wcard figcaption'));L.forEach(function(e){if(!e.offsetWidth)return;var sp=document.createElement('span');sp.textContent=e.textContent;sp.style.display='inline-block';e.textContent='';e.appendChild(sp);var W=e.clientWidth-10,s=8;e.style.fontSize=s+'px';while(s<40){e.style.fontSize=(s+0.5)+'px';if(sp.offsetWidth>W)break;s+=0.5}e.style.fontSize=s+'px';});var r=L.filter(function(e){return e.textContent.trim()=='SUPER HEROS'})[0];if(r)L.forEach(function(e){var t=e.textContent.trim();if(t=='SPACE JEDI'||t=='CYBERPUNK')e.style.fontSize=r.style.fontSize;});});</script>
-<style id="tallcard">.card,.mcard,.wcard{aspect-ratio:128/217!important;background:#000}.card img,.mcard img,.wcard img{height:88.48%!important;object-fit:cover!important;object-position:center top!important}.card figcaption,.mcard figcaption,.wcard figcaption{box-sizing:border-box!important;height:18.9%!important;padding:12.5% 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(transparent 0,#000 39%,#000 100%)!important}</style><script id="nballs">addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".card b,.mcard b,.wcard b").forEach(function(e){var n=e.textContent.trim();if(!/^[0-9]$/.test(n))return;e.style.setProperty("background","url(images/n"+n+".png) center/100% 100% no-repeat","important");e.style.setProperty("color","transparent","important");e.style.setProperty("text-shadow","none","important");e.style.setProperty("box-shadow","0 3px 5px rgba(0,0,0,.85),0 6px 10px rgba(0,0,0,.55)","important");});});</script></head>
+<style id="tallcard">.card,.mcard,.wcard{aspect-ratio:128/217!important;background:#000}.card img,.mcard img,.wcard img{height:88.48%!important;object-fit:cover!important;object-position:center top!important}.card figcaption,.mcard figcaption,.wcard figcaption{box-sizing:border-box!important;height:18.9%!important;padding:12.5% 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(transparent 0,#000 39%,#000 100%)!important}</style><script id="nballs">addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".card b,.mcard b,.wcard b").forEach(function(e){var n=e.textContent.trim();if(!/^[0-9]$/.test(n))return;e.style.setProperty("background","url(images/n"+n+".png) center/100% 100% no-repeat","important");e.style.setProperty("color","transparent","important");e.style.setProperty("text-shadow","none","important");e.style.setProperty("box-shadow","0 3px 5px rgba(0,0,0,.85),0 6px 10px rgba(0,0,0,.55)","important");});});</script><style id="laptop23">
+.side-lan,.wlink-big{display:none}
+@media(min-width:1100px){
+#worlds,#worlds + .led-divider{display:none}
+#how .container,#lanyard .container,#social .container,#pricing .container,#partnership .container{max-width:900px}
+#lanyard .container{min-height:620px;display:flex;flex-direction:column;justify-content:center}
+.hiw-grid,.lanyard-text-full{max-width:none}
+#lanyard .lanyard-split,#partnership .lanyard-split{grid-template-columns:1fr}
+#lanyard .lanyard-pic,#partnership .lan-d{display:none}
+#how,#lanyard,#partnership{position:relative}
+.side-lan{display:block;position:absolute;top:50%;transform:translateY(-50%);width:min(250px,calc((100vw - 900px)/2 - 5vw));height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 0 24px rgba(0,180,255,.25))}
+.side-l{left:3vw}.side-r{right:3vw}
+.sc p,.lanyard-text-full p,.ritem,.hsub,.part-note,#social .container>p.rv{font-size:19px!important}
+.wlink-big{display:block;margin-top:44px}
+.wlink-big a{font-size:24px;padding:20px 44px;line-height:1.35;box-shadow:0 0 22px rgba(232,160,32,.25)}
+.wlink-big a span{white-space:nowrap;font-size:17px;letter-spacing:1.5px;color:#fff}
+}
+.guests-strip,.g-div{display:none}
+@media(min-width:1100px){
+.guests-strip{display:flex;align-items:center;justify-content:center;gap:4vw;padding:46px 4vw;background:#03030c url(images/space-strip.webp) center/cover;position:relative;overflow:hidden}
+.g-div{display:block}
+.g-gal{width:min(380px,24vw);height:auto;mix-blend-mode:screen}
+.g-mid{text-align:center}
+.g-mid .wlink-big{margin-top:0}
+.g-click{margin-top:16px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;letter-spacing:4px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px rgba(255,211,107,.6)}
+.g-handslot{width:min(380px,24vw)}.g-hand{width:min(220px,15vw);height:auto;filter:drop-shadow(0 0 14px rgba(255,200,90,.35))}
+}
+</style></head>
 <body>
 <nav id="nav">
   <a href="#hero" class="logo">
@@ -369,6 +396,7 @@ footer .fcopy{font-size:15px;color:#fff}
   </div>
 </nav>
 <section id="hero">
+  <img class="hero-lan hero-lan-l" src="images/lan-w6.webp" alt="" aria-hidden="true">
   <img class="hero-lan hero-lan-r" src="images/lanyard-star-cutout.webp" alt="" aria-hidden="true">
   <div class="led-rope led-rope-top"></div>
   <div class="led-rope led-rope-bottom"></div>
@@ -447,6 +475,8 @@ footer .fcopy{font-size:15px;color:#fff}
 </section>
 <div class="led-divider"></div>
 <section id="how">
+  <img class="side-lan side-l" src="images/lan-w5.webp" alt="" aria-hidden="true">
+  <img class="side-lan side-r" src="images/lan-w9.webp" alt="" aria-hidden="true">
   <div class="container">
     <p class="slabel rv">How It Works</p>
     <div class="hiw-grid rv">
@@ -491,6 +521,8 @@ footer .fcopy{font-size:15px;color:#fff}
 </section>
 <div class="led-divider"></div>
 <section id="lanyard">
+  <img class="side-lan side-l" src="images/lan-w2.webp" alt="" aria-hidden="true">
+  <img class="side-lan side-r" src="images/lan-w3.webp" alt="" aria-hidden="true">
   <div class="container">
     <div class="lanyard-split">
     <div class="lanyard-copy">
@@ -554,6 +586,8 @@ footer .fcopy{font-size:15px;color:#fff}
 </section>
 <div class="led-divider"></div>
 <section id="partnership">
+  <img class="side-lan side-l" src="images/lan-s8.webp" alt="" aria-hidden="true">
+  <img class="side-lan side-r" src="images/lan-s6.webp" alt="" aria-hidden="true">
   <div class="container">
     <p class="slabel rv">What We Bring</p>
     <div class="lanyard-split">
@@ -590,6 +624,15 @@ footer .fcopy{font-size:15px;color:#fff}
   </div>
 </section>
 <div class="led-divider"></div>
+<section id="guests" class="guests-strip">
+  <img class="g-gal" src="images/galaxy.webp" alt="" aria-hidden="true">
+  <div class="g-mid">
+    <p class="wlink wlink-big"><a href="https://youarethestar.com.au" target="_blank" rel="noopener">See what your guests see<br><span>The guests' SparkStation website: YouAreTheStar.com.au ↗</span></a></p>
+    <p class="g-click">Click to view</p>
+  </div>
+  <div class="g-handslot" aria-hidden="true"></div>
+</section>
+<div class="led-divider g-div"></div>
 <footer>
   <a href="#hero" class="logo"><svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="#e84393" stroke-width="1.5" fill="#e84393" fill-opacity="0.08"/><path d="M18.5 6L11 17H17L14 26L22 14H16L18.5 6Z" fill="#e84393"/></svg><span class="lspark">Spark</span><span class="lstation">Station</span></a>
   <span class="fmail">bookings@sparkstationpro.com</span>
