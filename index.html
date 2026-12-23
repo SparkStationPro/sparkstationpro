@@ -381,6 +381,18 @@ footer .fcopy{font-size:15px;color:#fff}
 .g-click{margin-top:16px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px;letter-spacing:4px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px rgba(255,211,107,.6)}
 .g-handslot{width:min(380px,24vw)}.g-hand{width:min(300px,20vw);height:auto;filter:drop-shadow(0 0 6px rgba(255,200,90,.55))}
 }
+</style><style id="pcards">
+.pcard{display:none}
+.mcards{display:flex;justify-content:center;gap:0;margin:18px 0 4px}
+.mcards img{width:46%;height:auto;border-radius:8px;box-shadow:0 0 18px rgba(255,211,107,.35),0 8px 18px rgba(0,0,0,.8)}
+.mcards img:first-child{transform:rotate(-6deg) translateX(6%)}
+.mcards img:last-child{transform:rotate(5deg) translateX(-6%) translateY(8px)}
+@media(min-width:1100px){
+.mcards{display:none}
+.rcardrow{position:relative}
+.pcard{display:block;position:absolute;right:calc(100% + 64px);top:50%;transform:translateY(-118%) rotate(-3deg);width:190px;height:auto;border-radius:9px;box-shadow:0 0 0 1px rgba(255,211,107,.35),0 0 22px rgba(255,211,107,.45),0 0 48px rgba(120,170,255,.25),0 10px 22px rgba(0,0,0,.85)}
+.rcardrow + .rcardrow .pcard{transform:translateY(-52%) rotate(3deg)}
+}
 </style></head>
 <body>
 <nav id="nav">
@@ -568,8 +580,9 @@ footer .fcopy{font-size:15px;color:#fff}
           <div class="ritem ck"><span class="tick">✓</span>SMS + eMail Digital Copies</div>
           <div class="ritem ck"><span class="tick">✓</span>4x6 Picture Print</div>
           <div class="ritem ck"><span class="tick">✓</span>Lanyard + LED Holder</div>
-          <div class="ritem"><span class="rdot" style="background:var(--gold)"></span>$25 gift cards handed out across your festival, so nearly every punter gets one</div>
-          <div class="ritem"><span class="rdot" style="background:var(--gold)"></span>A free digital photo session card for every crew member</div>
+          <div class="ritem rcardrow"><img class="pcard" src="images/card-gift.webp" alt="SparkStation gift card"><span class="rdot" style="background:var(--gold)"></span>$20 gift cards handed out across your festival, so nearly every punter gets one</div>
+          <div class="ritem rcardrow"><img class="pcard" src="images/card-free.webp" alt="SparkStation free gift card"><span class="rdot" style="background:var(--gold)"></span>A free digital photo session card for every crew member</div>
+          <div class="mcards" aria-hidden="true"><img src="images/card-gift.webp" alt=""><img src="images/card-free.webp" alt=""></div>
         </div>
       </div>
       <div class="rcard you">
